@@ -1,0 +1,33 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: admin
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: admin
+  template:
+    metadata:
+      labels:
+        app: admin
+    spec:
+      containers:
+      - name: admin
+        image: wahajyasin/admin:latest
+        ports:
+        - containerPort: 80   # Internal container port (matches Nginx inside container)
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: admin-service
+spec:
+  selector:
+    app: admin
+  type: NodePort
+  ports:
+    - port: 81            # External port exposed via NodePort
+      targetPort: 80      # Route to container's port 80
+      nodePort: 30003
+
